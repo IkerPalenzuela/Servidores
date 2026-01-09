@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  web1:
+    image: httpd:alpine
+    container_name: web1
+    restart: always
+    volumes:
+      - ./web1:/usr/local/apache2/htdocs/
+
+  web2:
+    image: httpd:alpine
+    container_name: web2
+    restart: always
+    volumes:
+      - ./web2:/usr/local/apache2/htdocs/
+
+  proxy:
+    image: nginx:alpine
+    container_name: proxy
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      # Sobrescribimos la configuración por defecto del sitio con la tuya
+      - ./proxy/nginx.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - web1
+      - web2
